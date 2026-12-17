@@ -138,10 +138,6 @@ def score_dimensions(profile: dict, platform_cfg: dict) -> dict:
     return scores
 
 
-def _tail_text(text: str) -> str:
-    return text.strip()[-40:]
-
-
 def composite_score(scores: dict, weights: dict) -> float:
     total = sum(scores[d]["score"] * weights[d] for d in weights)
     return round(total, 1)
