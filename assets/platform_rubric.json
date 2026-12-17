@@ -1,0 +1,62 @@
+{
+  "version": "1.0.0",
+  "dimensions": ["hook", "structure", "dialogue", "pace", "audience", "interaction"],
+  "dimension_labels": {
+    "hook": "开场钩子",
+    "structure": "内容结构",
+    "dialogue": "台词/可读性",
+    "pace": "节奏篇幅",
+    "audience": "受众契合",
+    "interaction": "互动/转化引导"
+  },
+  "tiers": [
+    {"id": "S", "label": "高潜流量档", "min": 85},
+    {"id": "A", "label": "稳定可推档", "min": 70},
+    {"id": "B", "label": "观察待优化档", "min": 55},
+    {"id": "C", "label": "低量风险档", "min": 0}
+  ],
+  "decision": {
+    "pass_min": 70,
+    "revise_min": 55,
+    "reject_below": 55,
+    "note": "硬伤（合规拦截、跑题、无开场主体）优先于流量档位；低于 revise_min 直接打回。"
+  },
+  "platforms": {
+    "douyin": {
+      "label": "抖音",
+      "weights": {"hook": 0.24, "structure": 0.16, "dialogue": 0.16, "pace": 0.18, "audience": 0.14, "interaction": 0.12},
+      "expected_chars": [120, 400],
+      "audience_keywords": []
+    },
+    "shipinhao": {
+      "label": "视频号",
+      "weights": {"hook": 0.16, "structure": 0.18, "dialogue": 0.16, "pace": 0.14, "audience": 0.20, "interaction": 0.16},
+      "expected_chars": [200, 600],
+      "audience_keywords": ["生活", "家庭", "经验", "观点", "故事", "分享"]
+    },
+    "xiaohongshu": {
+      "label": "小红书",
+      "weights": {"hook": 0.18, "structure": 0.14, "dialogue": 0.18, "pace": 0.12, "audience": 0.18, "interaction": 0.20},
+      "expected_chars": [150, 500],
+      "audience_keywords": ["分享", "推荐", "好物", "体验", "攻略", "避坑", "清单"]
+    },
+    "bilibili": {
+      "label": "B站",
+      "weights": {"hook": 0.14, "structure": 0.22, "dialogue": 0.16, "pace": 0.16, "audience": 0.18, "interaction": 0.14},
+      "expected_chars": [400, 1500],
+      "audience_keywords": ["知识", "科普", "解析", "测评", "细节", "教程", "盘点"]
+    },
+    "dongchedi": {
+      "label": "懂车帝",
+      "weights": {"hook": 0.16, "structure": 0.20, "dialogue": 0.14, "pace": 0.12, "audience": 0.24, "interaction": 0.14},
+      "expected_chars": [200, 800],
+      "audience_keywords": ["车", "车型", "保养", "故障", "油耗", "续航", "底盘", "发动机", "变速箱", "轮胎", "试驾", "车主", "维修", "电车", "燃油", "SUV", "轿车", "配置", "空间", "动力"]
+    },
+    "generic": {
+      "label": "通用/垂类平台",
+      "weights": {"hook": 0.17, "structure": 0.17, "dialogue": 0.17, "pace": 0.16, "audience": 0.17, "interaction": 0.16},
+      "expected_chars": [120, 800],
+      "audience_keywords": []
+    }
+  }
+}
